@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Штрих-код Генератор</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Генерация штрих-кода</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="text" placeholder="Введите текст" required>
+
+    <select name="type">
+        <option value="code128">Code128</option>
+        <option value="ean13">EAN-13</option>
+    </select>
+
+    <button type="submit">Создать штрих-код</button>
+</form>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+{% if barcode_image %}
+    <h2>Ваш штрих-код:</h2>
+    <img src="data:image/png;base64,{{ barcode_image }}">
+{% endif %}
+
+<a class="back" href="/">Назад</a>
+
+</body>
+</html>

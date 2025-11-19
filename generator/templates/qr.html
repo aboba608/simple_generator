@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Генератор</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Генерация QR-кода</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="text" placeholder="Введите текст" required>
+    <button type="submit">Создать QR</button>
+</form>
+
+{% if qr_image %}
+    <h2>Ваш QR-код:</h2>
+    <img src="data:image/png;base64,{{ qr_image }}">
+{% endif %}
+
+<a class="back" href="/">Назад</a>
+
+</body>
+</html>

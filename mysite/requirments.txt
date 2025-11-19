@@ -1,0 +1,4 @@
+django
+qrcode
+pillow
+python-barcode
